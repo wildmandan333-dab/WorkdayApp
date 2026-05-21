@@ -1,0 +1,500 @@
+{
+  "id": "findEmployeesByCompetency",
+  "securityDomains": [],
+  "endPoints": [
+    {
+      "name": "getCompetencies",
+      "baseUrlType": "workday-wql",
+      "authType": "sso",
+      "deferred": true,
+      "url": "<%
+        var wql = 'SELECT workdayID as workdayID, competencyName AS descriptor FROM allCompetencies where competencyName CONTAINS \"' + searchValue + '\"   ORDER BY competencyName asc';
+        return wql.pathEncode();
+      %>",
+      "responseErrorDetail": {
+        "errorSummary": "<% [error].addAll(errors.map(e => e.error)).join('\\n') %>"
+      }
+    },
+    {
+      "name": "getCompetencyCategories",
+      "baseUrlType": "workday-wql",
+      "authType": "sso",
+      "deferred": true,
+      "url": "<%
+        var wql = 'SELECT competencyCategories as categoryObject, competencyCategories{workdayID} as workdayID FROM allCompetencies WHERE ON competencyCategories competencyCategoryName CONTAINS \"' + searchValue + '\"   ORDER BY competencyCategories ASC';
+        return wql.pathEncode();
+      %>",
+      "responseErrorDetail": {
+        "errorSummary": "<% [error].addAll(errors.map(e => e.error)).join('\\n') %>"
+      }
+    },
+    {
+      "name": "getLocations",
+      "baseUrlType": "workday-wql",
+      "authType": "sso",
+      "deferred": true,
+      "url": "<%
+        var wql = 'SELECT location as descriptor, workdayID as workdayID FROM locationsUsedAsBusinessSite WHERE inactive = false and locationName CONTAINS \"' + searchValue + '\"  ORDER BY locationName ASC';
+        return wql.pathEncode();
+      %>",
+      "responseErrorDetail": {
+        "errorSummary": "<% [error].addAll(errors.map(e => e.error)).join('\\n') %>"
+      }
+    },
+    {
+      "name": "getCostCenters",
+      "baseUrlType": "workday-wql",
+      "authType": "sso",
+      "deferred": true,
+      "url": "<%
+        var wql = 'SELECT workdayID as workdayID, name as descriptor FROM costCenters WHERE name CONTAINS \"' + searchValue + '\"  ORDER BY name ASC';
+        return wql.pathEncode();
+      %>",
+      "responseErrorDetail": {
+        "errorSummary": "<% [error].addAll(errors.map(e => e.error)).join('\\n') %>"
+      }
+    },
+    {
+      "name": "getManagers",
+      "baseUrlType": "workday-wql",
+      "authType": "sso",
+      "deferred": true,
+      "url": "<%
+        var wql = 'SELECT fullName as descriptor, workdayID as workdayID FROM allWorkers WHERE isManager = true and fullName CONTAINS \"' + searchValue + '\" order by fullName asc';
+        return wql.pathEncode();
+      %>",
+      "responseErrorDetail": {
+        "errorSummary": "<% [error].addAll(errors.map(e => e.error)).join('\\n') %>"
+      }
+    },
+    {
+      "name": "getWorkersByCompetency",
+      "baseUrlType": "workday-wql",
+      "authType": "sso",
+      "deferred": true,
+      "url": "<%
+        var competencies = filterCompetency.selectedEntries.map(e => e.id);
+        var categories   = filterCompetencyCategory.selectedEntries.map(e => e.id);
+        var locations    = filterLocation.selectedEntries.map(e => e.id);
+        var departments  = filterDepartmentUnit.selectedEntries.map(e => e.id);
+        var managers     = filterManager.selectedEntries.map(e => e.id);
+
+        var wql = 'SELECT employeeID, cf_IsActiveEmployee, firstName, lastName, jobTitle, location, costCenter_Name, activeCompetencySkills FROM allActiveAndTerminatedWorkers';
+
+        var hasCompWhere = false;
+        var hasWhere = false;
+
+        if (!empty competencies) {
+          wql = wql + ' WHERE ON competencySkills competencyName in (' + competencies.map(c => '\"' + c + '\"').join(', ') + ')';
+          hasWhere = true;
+          hasCompWhere = true;
+        }
+
+        if (!empty categories) {
+          wql = wql + ' WHERE ON activeCompetencySkills competencyCategories in (' + categories.join(', ') + ')';
+          hasWhere = true;
+          hasCompWhere = true;
+        }
+
+        if (!empty locations) {
+          wql = wql + (hasWhere ? ' AND' : ' WHERE') + ' location in (' + locations.map(c => '\"' + c + '\"').join(', ') + ')';
+          hasWhere = true;
+        }
+
+        if (!empty departments) {
+          wql = wql + (hasWhere ? ' AND' : ' WHERE') + ' cf_CF_LRV_Worker_CostCenter_WorkdayID in (' + departments.map(c => '\"' + c + '\"').join(', ') + ')';
+          hasWhere = true;
+        }
+
+        if (!empty managers) {
+          wql = wql + (hasWhere ? ' AND' : ' WHERE') + ' cf_CF_LRV_ManagerLevel01_WorkerID in (' + managers.map(c => '\"' + c + '\"').join(', ') + ')';
+          hasWhere = true;
+        }
+
+        if (filterAvailableOnly.value == true) {
+          wql = wql + (hasWhere && !hasCompWhere ? ' AND' : ' WHERE') + ' cf_IsActiveEmployee = true';
+          hasWhere = true;
+        } else {
+          wql = wql + (hasWhere && !hasCompWhere ? ' AND' : ' WHERE') + ' cf_IsActiveEmployee = false';
+          hasWhere = true;
+        }
+
+        wql = wql + ' ORDER BY lastName ASC LIMIT 20';
+        return wql.pathEncode();
+      %>",
+      "responseErrorDetail": {
+        "errorSummary": "<% [error].addAll(errors.map(e => e.error)).join('\\n') %>"
+      }
+    }
+  ],
+  "presentation": {
+    "pageType": "EDIT",
+    "title": {
+      "type": "title",
+      "label": "Find Employees by Competency"
+    },
+    "body": {
+      "type": "section",
+      "children": [
+        {
+          "type": "section",
+          "children": [
+            {
+              "type": "richText",
+              "enabled": false,
+              "value": "<% '<p style=\"font-size: 14px;\">Describe the role, project, or competency profile you are staffing for. The AI agent will identify required competencies, search the workforce, and return ranked matches with explanations.</p>' %>"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "Staffing Request",
+          "children": [
+            {
+              "type": "textArea",
+              "id": "staffingPrompt",
+              "label": "Describe what you need",
+              "placeholder": "Example: I need a senior data engineer for a 6-month Snowflake migration. Strong Python and SQL, some change management experience preferred.",
+              "value": "<% '' %>"
+            },
+            {
+              "type": "pageActionButton",
+              "id": "btnFindMatches",
+              "label": "Find Matches",
+              "onClick": "<% %>"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "Optional Filters",
+          "children": [
+            {
+              "type": "instanceList",
+              "multiSelect": true,
+              "id": "filterCompetency",
+              "label": "Competency",
+              "values": "<%
+                getCompetencies.invoke({ 'searchValue': '' }).data.map(u => ({
+                  'id'         : u.workdayID,
+                  'descriptor' : u.descriptor
+                }))
+              %>",
+              "onSearch": "<%
+                var q = event.query;
+                getCompetencies.invoke({ 'searchValue': empty q ? '' : q }).data.map(u => ({
+                  'id'         : u.workdayID,
+                  'descriptor' : u.descriptor
+                }))
+              %>"
+            },
+            {
+              "type": "instanceList",
+              "multiSelect": true,
+              "id": "filterCompetencyCategory",
+              "label": "Competency Category",
+              "values": "<%
+                var seen = [];
+                getCompetencyCategories.invoke({ 'searchValue': '' }).data
+                  .filter(u => !empty u.categoryObject)
+                  .map(u => u.categoryObject[0])
+                  .filter(cat => !empty cat)
+                  .filter(cat => {
+                    if (seen.contains(cat.id)) return false;
+                    seen.add(cat.id);
+                    return true;
+                  })
+                  .map(cat => ({
+                    'id'         : cat.id,
+                    'descriptor' : cat.descriptor
+                  }))
+              %>",
+              "onSearch": "<%
+                var seen = [];
+                var q = event.query;
+                getCompetencyCategories.invoke({ 'searchValue': empty q ? '' : q }).data
+                  .filter(u => !empty u.categoryObject)
+                  .map(u => u.categoryObject[0])
+                  .filter(cat => !empty cat)
+                  .filter(cat => {
+                    if (seen.contains(cat.id)) return false;
+                    seen.add(cat.id);
+                    return true;
+                  })
+                  .map(cat => ({
+                    'id'         : cat.id,
+                    'descriptor' : cat.descriptor
+                  }))
+              %>"
+            },
+            {
+              "type": "instanceList",
+              "multiSelect": true,
+              "id": "filterLocation",
+              "label": "Location",
+              "values": "<%
+                getLocations.invoke({ 'searchValue': '' }).data.map(u => ({
+                  'id'         : u.workdayID,
+                  'descriptor' : u.descriptor.descriptor
+                }))
+              %>",
+              "onSearch": "<%
+                var q = event.query;
+                getLocations.invoke({ 'searchValue': empty q ? '' : q }).data.map(i => ({
+                  'id'         : i.workdayID,
+                  'descriptor' : i.descriptor.descriptor
+                }))
+              %>"
+            },
+            {
+              "type": "instanceList",
+              "multiSelect": true,
+              "id": "filterDepartmentUnit",
+              "label": "Department/Unit",
+              "values": "<%
+                getCostCenters.invoke({ 'searchValue': '' }).data.map(u => ({
+                  'id'         : u.workdayID,
+                  'descriptor' : u.descriptor
+                }))
+              %>",
+              "onSearch": "<%
+                var q = event.query;
+                getCostCenters.invoke({ 'searchValue': empty q ? '' : q }).data.map(i => ({
+                  'id'         : i.workdayID,
+                  'descriptor' : i.descriptor
+                }))
+              %>"
+            },
+            {
+              "type": "instanceList",
+              "multiSelect": true,
+              "id": "filterManager",
+              "label": "Manager",
+              "values": "<%
+                getManagers.invoke({ 'searchValue': '' }).data.map(u => ({
+                  'id'         : u.workdayID,
+                  'descriptor' : u.descriptor
+                }))
+              %>",
+              "onSearch": "<%
+                var q = event.query;
+                getManagers.invoke({ 'searchValue': empty q ? '' : q }).data.map(i => ({
+                  'id'         : i.workdayID,
+                  'descriptor' : i.descriptor
+                }))
+              %>"
+            },
+            {
+              "type": "checkBox",
+              "id": "filterAvailableOnly",
+              "label": "Active employees only",
+              "value": "<% true %>"
+            },
+            {
+              "type": "pageActionButton",
+              "id": "btnSearch",
+              "label": "Search",
+              "onClick": "<%
+                var competencies = filterCompetency.selectedEntries.map(e => e.id);
+                var categories   = filterCompetencyCategory.selectedEntries.map(e => e.id);
+                var locations    = filterLocation.selectedEntries.map(e => e.id);
+                var departments  = filterDepartmentUnit.selectedEntries.map(e => e.id);
+                var managers     = filterManager.selectedEntries.map(e => e.id);
+
+                var wql = 'SELECT employeeID, cf_IsActiveEmployee, firstName, lastName, jobTitle, location, costCenter_Name, activeCompetencySkills FROM allActiveAndTerminatedWorkers';
+
+                var hasCompWhere = false;
+                var hasWhere = false;
+
+                if (!empty competencies) {
+                  wql = wql + ' WHERE ON competencySkills competencyName in (' + competencies.map(c => '\"' + c + '\"').join(', ') + ')';
+                  hasWhere = true;
+                  hasCompWhere = true;
+                }
+
+                if (!empty categories) {
+                  wql = wql + ' WHERE ON activeCompetencySkills competencyCategories in (' + categories.join(', ') + ')';
+                  hasWhere = true;
+                  hasCompWhere = true;
+                }
+
+                if (!empty locations) {
+                  wql = wql + (hasWhere ? ' AND' : ' WHERE') + ' location in (' + locations.map(c => '\"' + c + '\"').join(', ') + ')';
+                  hasWhere = true;
+                }
+
+                if (!empty departments) {
+                  wql = wql + (hasWhere ? ' AND' : ' WHERE') + ' cf_CF_LRV_Worker_CostCenter_WorkdayID in (' + departments.map(c => '\"' + c + '\"').join(', ') + ')';
+                  hasWhere = true;
+                }
+
+                if (!empty managers) {
+                  wql = wql + (hasWhere ? ' AND' : ' WHERE') + ' cf_CF_LRV_ManagerLevel01_WorkerID in (' + managers.map(c => '\"' + c + '\"').join(', ') + ')';
+                  hasWhere = true;
+                }
+
+                if (filterAvailableOnly.value == true) {
+                  wql = wql + (hasWhere && !hasCompWhere ? ' AND' : ' WHERE') + ' cf_IsActiveEmployee = true';
+                  hasWhere = true;
+                } else {
+                  wql = wql + (hasWhere && !hasCompWhere ? ' AND' : ' WHERE') + ' cf_IsActiveEmployee = false';
+                  hasWhere = true;
+                }
+
+                wql = wql + ' ORDER BY lastName ASC LIMIT 20';
+
+                var result = getWorkersByCompetency.invoke();
+                dynamicResults.data = result.data;
+                debugWql.setValue('<pre style=\"font-size: 11px; white-space: pre-wrap; word-break: break-all;\">' + wql + '</pre>');
+                debugOutput.setValue(
+                  '<pre style=\"font-size: 11px; white-space: pre-wrap; word-break: break-all;\">' +
+                  json:stringify(result.data) +
+                  '</pre>'
+                );
+              %>"
+            }
+          ]
+        },
+        {
+          "type": "fieldSet",
+          "id": "debugFieldSet",
+          "children": [
+            {
+              "type": "richText",
+              "id": "debugOutput",
+              "label": "Raw Query Response",
+              "enabled": false,
+              "value": "<% '<p style=\"color: #888; font-size: 12px;\"><i>Results will appear here after clicking Search.</i></p>' %>"
+            },
+            {
+              "type": "richText",
+              "id": "debugWql",
+              "label": "Generated WQL",
+              "enabled": false,
+              "value": "<% '<p style=\"color: #888; font-size: 12px;\"><i>WQL will appear here after clicking Search.</i></p>' %>"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "What I Understood From Your Request",
+          "children": [
+            {
+              "type": "richText",
+              "enabled": false,
+              "value": "<% '<p style=\"font-size: 13px; color: #555;\"><i>After submitting a request, the AI will display its interpretation here. You will be able to edit the inferred competencies and ratings before searching.</i></p>' %>"
+            }
+          ]
+        },
+        {
+          "type": "dynamicSection",
+          "id": "dynamicResults",
+          "data": "<% [] %>",
+          "dataVariableName": "workerData",
+          "children": [
+            {
+              "type": "section",
+              "label": "Search Results",
+              "children": [
+                {
+                  "type": "loop",
+                  "id": "workerLoop",
+                  "on": "<% workerData %>",
+                  "as": "worker",
+                  "children": [
+                    {
+                      "type": "cardContainer",
+                      "cards": [
+                        {
+                          "type": "card",
+                          "cardId": "employeeMatchCard",
+                          "parameters": "<%
+                            {
+                              'employeeName' : worker.firstName + ' ' + worker.lastName,
+                              'jobTitle'     : worker.jobTitle,
+                              'location'     : (!empty worker.location) ? worker.location.descriptor : 'N/A',
+                              'matchScore'   : 'N/A',
+                              'matchColor'   : 'blue',
+                              'competencies' : []
+                            }
+                          %>"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "Strong Matches",
+          "visible": "false",
+          "children": [
+            {
+              "type": "cardContainer",
+              "id": "strongMatchesContainer",
+              "cards": [
+                {
+                  "type": "card",
+                  "cardId": "employeeMatchCard",
+                  "parameters": "<% { 'employeeName': 'Jane Doe', 'jobTitle': 'Senior Financial Analyst', 'location': 'Cincinnati, OH', 'matchScore': '92% Match', 'matchColor': 'green', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '5 / 5' }, { 'name': 'Adaptive Planning', 'rating': '4 / 4' }, { 'name': 'Change Management', 'rating': '2 / 3' } ] } %>"
+                },
+                {
+                  "type": "card",
+                  "cardId": "employeeMatchCard",
+                  "parameters": "<% { 'employeeName': 'Marcus Lee', 'jobTitle': 'Finance Manager', 'location': 'Remote', 'matchScore': '87% Match', 'matchColor': 'green', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '4 / 5' }, { 'name': 'Adaptive Planning', 'rating': '3 / 4' }, { 'name': 'Change Management', 'rating': '4 / 3' } ] } %>"
+                },
+                {
+                  "type": "card",
+                  "cardId": "employeeMatchCard",
+                  "parameters": "<% { 'employeeName': 'Priya Patel', 'jobTitle': 'Senior FP&A Analyst', 'location': 'Chicago, IL', 'matchScore': '81% Match', 'matchColor': 'orange', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '4 / 5' }, { 'name': 'Adaptive Planning', 'rating': '2 / 4' }, { 'name': 'Change Management', 'rating': '3 / 3' } ] } %>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "visible": "false",
+          "label": "Almost Ready (Close Matches With One Development Gap)",
+          "children": [
+            {
+              "type": "cardContainer",
+              "id": "almostReadyContainer",
+              "cards": [
+                {
+                  "type": "card",
+                  "cardId": "employeeMatchCard",
+                  "parameters": "<% { 'employeeName': 'Daniel Kim', 'jobTitle': 'Financial Analyst', 'location': 'Cincinnati, OH', 'matchScore': '74% Match', 'matchColor': 'orange', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '4 / 5' }, { 'name': 'Adaptive Planning', 'rating': '0 / 4' }, { 'name': 'Change Management', 'rating': '3 / 3' } ] } %>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "Coming Soon",
+          "children": [
+            {
+              "type": "richText",
+              "enabled": false,
+              "value": "<% '<p style=\"font-size: 12px; color: #888;\"><i>Mode 2: Analyze a specific person\\'s fit against a target role, with auto-generated 90/180/365-day development plans drawn from extended competency data.</i></p>' %>"
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "type": "footer",
+      "children": [
+        {
+          "type": "richText",
+          "enabled": false,
+          "value": "<% '<span style=\"font-size: 10px;\"><i>Developed for Workday Extend Hackathon</i></span>' %>"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "z_practiceappdb_jrhrrz",
+  "languages": [
+    {
+      "code": "en-US",
+      "description": "English"
+    }
+  ],
+  "siteAuth": {
+    "authTypes": [
+      {
+        "scheme": "SSO",
+        "id": "sso"
+      },
+      {
+        "scheme": "ISU",
+        "id": "isuAuth",
+        "username": "ISU_ExtendHackApp"
+      }
+    ]
+  },
+  "siteId": "z_practiceappdb_jrhrrz",
+  "cdnEnabled": true,
+  "siteProperties": [ ],
+  "applicationId": "z_practiceappdb_jrhrrz"
+}
+
+
+
+  "siteAuth": {
+    "authTypes": [
+      {
+        "scheme": "SSO",
+        "id": "sso"
+      },
+      {
+        "scheme": "ISU",
+        "id": "isuAuth",
+        "username": "ISU_XTND_APP005_VPP"
+      }
+    ]
+  },

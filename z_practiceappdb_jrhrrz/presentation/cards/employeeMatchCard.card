@@ -1,0 +1,30 @@
+{
+  "id": "employeeMatchCard",
+  "parameters": [
+    "employeeName",
+    "jobTitle",
+    "location",
+    "matchScore",
+    "matchColor",
+    "competencies"
+  ],
+  "header": {
+    "title": "<% employeeName %>",
+    "subtitle": "<% jobTitle + ' \u00b7 ' + location %>",
+    "icon": "wd-accent-person",
+    "indicator": {
+      "label": "<% matchScore %>",
+      "color": "<% matchColor %>"
+    }
+  },
+  "body": {
+    "type": "listCard",
+    "on": "<% competencies %>",
+    "as": "comp",
+    "_secondaryValueWidth": "small",
+    "template": {
+      "label": "<% comp.name %>",
+      "secondaryValue": "<% comp.rating %>"
+    }
+  }
+}

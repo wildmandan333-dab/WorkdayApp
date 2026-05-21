@@ -1,0 +1,171 @@
+{
+  "id": "myPracticePage",
+    "securityDomains": [],
+  "endPoints": [],
+  "outboundData": {
+    "outboundEndPoints": [
+      {
+        "name": "outboundVar",
+        "type": "outboundVariable",
+        "variableScope": "flow",
+        "values": [
+          {
+            "outboundPath": "TestValue",
+            "value": "<% %>"
+          }
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "pageType": "EDIT",
+
+    "title": {
+      "type": "title",
+      "label": "Competency Maintenance"
+    },
+
+    "body": {
+      "type": "section",
+      "children": [
+        {
+          "type": "section",
+          "label": "Competency Details",
+          "children": [
+            {
+              "type": "text",
+              "id": "compId",
+              "label": "Competency ID",
+              "value": "<% '' %>"
+            },
+            {
+              "type": "text",
+              "id": "compName",
+              "label": "Name",
+              "required": true,
+              "value": "<% '' %>"
+            },
+            {
+              "type": "instanceList",
+              "id": "compCategory",
+              "label": "Category",
+              "values": "<% [] %>"
+            },
+            {
+              "type": "checkBox",
+              "id": "compInUse",
+              "label": "In Use",
+              "value": "<% false %>"
+            },
+            {
+              "type": "checkBox",
+              "id": "compUsedForTalentMatrix",
+              "label": "Used For Talent Matrix",
+              "value": "<% false %>"
+            },
+            {
+              "type": "checkBox",
+              "id": "compInactive",
+              "label": "Inactive",
+              "value": "<% false %>"
+            },
+            {
+              "type": "date",
+              "id": "compEffectiveDate",
+              "label": "Effective Date",
+              "required": true,
+              "value": "<% '' %>"
+            },
+            {
+              "type": "richText",
+              "id": "compDescription",
+              "label": "Competency Description",
+              "value": "<% '' %>"
+            },
+            {
+              "type": "checkBox",
+              "id": "compDescriptionAppliesToAllLevels",
+              "label": "Description Applies To All Levels",
+              "value": "<% false %>"
+            },
+            {
+              "type": "instanceList",
+              "id": "compProficiencyRatingScale",
+              "label": "Proficiency Rating Scale",
+              "values": "<% [] %>"
+            },
+            {
+              "type": "checkBox",
+              "id": "compBehaviorsApplyToAllLevels",
+              "label": "Behaviors Apply To All Levels",
+              "value": "<% false %>"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "Additional Details (Custom)",
+          "children": [
+            {
+              "type": "text",
+              "id": "customField1",
+              "label": "Custom Field 1",
+              "value": "<% '' %>"
+            },
+            {
+              "type": "text",
+              "id": "customField2",
+              "label": "Custom Field 2",
+              "value": "<% '' %>"
+            },
+            {
+              "type": "text",
+              "id": "customField3",
+              "label": "Custom Field 3",
+              "value": "<% '' %>"
+            },
+            {
+              "type": "text",
+              "id": "customField4",
+              "label": "Custom Field 4",
+              "value": "<% '' %>"
+            },
+            {
+              "type": "text",
+              "id": "customField5",
+              "label": "Custom Field 5",
+              "value": "<% '' %>"
+            },
+            {
+              "type": "text",
+              "id": "customField6",
+              "label": "Custom Field 6",
+              "value": "<% '' %>"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "children": [
+            {
+              "type": "pageActionButton",
+              "id": "btnSave",
+              "label": "Save Competency",
+              "onClick": "<% %>"
+            }
+          ]
+        }
+      ]
+    },
+
+    "footer": {
+      "type": "footer",
+      "children": [
+        {
+          "type": "richText",
+          "value": "<span style='font-size: 10px;'><i>Developed by CCHMC Development Team and Powered by Workday Extend</i></span>"
+        }
+      ]
+    }
+  }
+}
