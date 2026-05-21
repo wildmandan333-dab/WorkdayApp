@@ -6,12 +6,13 @@
     "location",
     "matchScore",
     "matchColor",
-    "competencies"
+    "competencies",
+    "photo"
   ],
   "header": {
     "title": "<% employeeName %>",
     "subtitle": "<% jobTitle + ' \u00b7 ' + location %>",
-    "icon": "wd-accent-person",
+    "image": "<% photo %>",
     "indicator": {
       "label": "<% matchScore %>",
       "color": "<% matchColor %>"

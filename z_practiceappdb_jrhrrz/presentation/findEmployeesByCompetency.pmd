@@ -79,7 +79,7 @@
         var departments  = filterDepartmentUnit.selectedEntries.map(e => e.id);
         var managers     = filterManager.selectedEntries.map(e => e.id);
 
-        var wql = 'SELECT employeeID, cf_IsActiveEmployee, firstName, lastName, jobTitle, location, costCenter_Name, activeCompetencySkills FROM allActiveAndTerminatedWorkers';
+        var wql = 'SELECT employeeID, cf_IsActiveEmployee, firstName, lastName, jobTitle, location, costCenter_Name, activeCompetencySkills, photo FROM allActiveAndTerminatedWorkers';
 
         var hasCompWhere = false;
         var hasWhere = false;
@@ -301,7 +301,7 @@
                 var departments  = filterDepartmentUnit.selectedEntries.map(e => e.id);
                 var managers     = filterManager.selectedEntries.map(e => e.id);
 
-                var wql = 'SELECT employeeID, cf_IsActiveEmployee, firstName, lastName, jobTitle, location, costCenter_Name, activeCompetencySkills FROM allActiveAndTerminatedWorkers';
+                var wql = 'SELECT employeeID, cf_IsActiveEmployee, firstName, lastName, jobTitle, location, costCenter_Name, activeCompetencySkills, photo FROM allActiveAndTerminatedWorkers';
 
                 var hasCompWhere = false;
                 var hasWhere = false;
@@ -415,7 +415,8 @@
                               'location'     : (!empty worker.location) ? worker.location.descriptor : 'N/A',
                               'matchScore'   : 'N/A',
                               'matchColor'   : 'blue',
-                              'competencies' : []
+                              'competencies' : [],
+                              'photo'        : (!empty worker.photo) ? worker.photo : ''
                             }
                           %>"
                         }
@@ -439,17 +440,17 @@
                 {
                   "type": "card",
                   "cardId": "employeeMatchCard",
-                  "parameters": "<% { 'employeeName': 'Jane Doe', 'jobTitle': 'Senior Financial Analyst', 'location': 'Cincinnati, OH', 'matchScore': '92% Match', 'matchColor': 'green', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '5 / 5' }, { 'name': 'Adaptive Planning', 'rating': '4 / 4' }, { 'name': 'Change Management', 'rating': '2 / 3' } ] } %>"
+                  "parameters": "<% { 'employeeName': 'Jane Doe', 'jobTitle': 'Senior Financial Analyst', 'location': 'Cincinnati, OH', 'matchScore': '92% Match', 'matchColor': 'green', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '5 / 5' }, { 'name': 'Adaptive Planning', 'rating': '4 / 4' }, { 'name': 'Change Management', 'rating': '2 / 3' } ], 'photo': '' } %>"
                 },
                 {
                   "type": "card",
                   "cardId": "employeeMatchCard",
-                  "parameters": "<% { 'employeeName': 'Marcus Lee', 'jobTitle': 'Finance Manager', 'location': 'Remote', 'matchScore': '87% Match', 'matchColor': 'green', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '4 / 5' }, { 'name': 'Adaptive Planning', 'rating': '3 / 4' }, { 'name': 'Change Management', 'rating': '4 / 3' } ] } %>"
+                  "parameters": "<% { 'employeeName': 'Marcus Lee', 'jobTitle': 'Finance Manager', 'location': 'Remote', 'matchScore': '87% Match', 'matchColor': 'green', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '4 / 5' }, { 'name': 'Adaptive Planning', 'rating': '3 / 4' }, { 'name': 'Change Management', 'rating': '4 / 3' } ], 'photo': '' } %>"
                 },
                 {
                   "type": "card",
                   "cardId": "employeeMatchCard",
-                  "parameters": "<% { 'employeeName': 'Priya Patel', 'jobTitle': 'Senior FP&A Analyst', 'location': 'Chicago, IL', 'matchScore': '81% Match', 'matchColor': 'orange', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '4 / 5' }, { 'name': 'Adaptive Planning', 'rating': '2 / 4' }, { 'name': 'Change Management', 'rating': '3 / 3' } ] } %>"
+                  "parameters": "<% { 'employeeName': 'Priya Patel', 'jobTitle': 'Senior FP&A Analyst', 'location': 'Chicago, IL', 'matchScore': '81% Match', 'matchColor': 'orange', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '4 / 5' }, { 'name': 'Adaptive Planning', 'rating': '2 / 4' }, { 'name': 'Change Management', 'rating': '3 / 3' } ], 'photo': '' } %>"
                 }
               ]
             }
@@ -467,7 +468,7 @@
                 {
                   "type": "card",
                   "cardId": "employeeMatchCard",
-                  "parameters": "<% { 'employeeName': 'Daniel Kim', 'jobTitle': 'Financial Analyst', 'location': 'Cincinnati, OH', 'matchScore': '74% Match', 'matchColor': 'orange', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '4 / 5' }, { 'name': 'Adaptive Planning', 'rating': '0 / 4' }, { 'name': 'Change Management', 'rating': '3 / 3' } ] } %>"
+                  "parameters": "<% { 'employeeName': 'Daniel Kim', 'jobTitle': 'Financial Analyst', 'location': 'Cincinnati, OH', 'matchScore': '74% Match', 'matchColor': 'orange', 'competencies': [ { 'name': 'Financial Modeling', 'rating': '4 / 5' }, { 'name': 'Adaptive Planning', 'rating': '0 / 4' }, { 'name': 'Change Management', 'rating': '3 / 3' } ], 'photo': '' } %>"
                 }
               ]
             }
