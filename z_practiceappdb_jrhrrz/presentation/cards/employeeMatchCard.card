@@ -7,12 +7,11 @@
     "matchScore",
     "matchColor",
     "competencies",
-    "photo"
+    "workerPhoto"
   ],
   "header": {
     "title": "<% employeeName %>",
-    "subtitle": "<% jobTitle + ' \u00b7 ' + location %>",
-    "image": "<% photo %>",
+    "subtitle": "<% jobTitle + ' · ' + location %>",
     "indicator": {
       "label": "<% matchScore %>",
       "color": "<% matchColor %>"
@@ -25,7 +24,17 @@
     "_secondaryValueWidth": "small",
     "template": {
       "label": "<% comp.name %>",
-      "secondaryValue": "<% comp.rating %>"
+      "_secondaryValue": "<% comp.rating %>",
+    "image": {
+      "endPoint": {
+        "allowEmptyValue": false,
+        "authType": "sso",
+        "baseUrlType": "workday-workerPhoto",
+        "name": "workerProfilePhoto",
+        "url": "<% !empty workerPhoto ? '/' + workerPhoto : null %>"
+      },
+      "profile": true
+    }
     }
   }
 }

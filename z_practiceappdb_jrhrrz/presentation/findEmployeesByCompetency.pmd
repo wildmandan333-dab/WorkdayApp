@@ -79,7 +79,7 @@
         var departments  = filterDepartmentUnit.selectedEntries.map(e => e.id);
         var managers     = filterManager.selectedEntries.map(e => e.id);
 
-        var wql = 'SELECT employeeID, cf_IsActiveEmployee, firstName, lastName, jobTitle, location, costCenter_Name, activeCompetencySkills, photo FROM allActiveAndTerminatedWorkers';
+        var wql = 'SELECT employeeID, cf_IsActiveEmployee, firstName, lastName, jobTitle, location, costCenter_Name, activeCompetencySkills, photo{workdayID} as photo FROM allActiveAndTerminatedWorkers';
 
         var hasCompWhere = false;
         var hasWhere = false;
@@ -416,7 +416,7 @@
                               'matchScore'   : 'N/A',
                               'matchColor'   : 'blue',
                               'competencies' : [],
-                              'photo'        : (!empty worker.photo) ? worker.photo : ''
+                              'workerPhoto': (!empty worker.photo && !empty worker.photo.workdayID) ? worker.photo.workdayID : ''
                             }
                           %>"
                         }
