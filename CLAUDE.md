@@ -66,6 +66,18 @@ Workday Platform (SOAP / WQL / BO REST)
 - `costCenters` — departments (findEmployeesByCompetency)
 - `allWorkers` / `allActiveAndTerminatedWorkers` — workforce data (findEmployeesByCompetency)
 
+Fields prefixed with `cf_` in WQL are custom calculated/lookup fields, not native WQL columns (e.g., `cf_IsActiveEmployee`, `cf_CF_LRV_Worker_CostCenter_WorkdayID`, `cf_CF_LRV_ManagerLevel01_WorkerID`).
+
+**Data providers** (declared in `.amd`):
+
+| Key | Base URL |
+|---|---|
+| `workday-wql` | `https://api.workday.com/wql/v1/data?query=` |
+| `workday-orch` | `https://api.workday.com/orchestrate/v1/apps/<appId>/orchestrations/` |
+| `app` | `https://api.workday.com/apps/<appId>/v1/` |
+| `workday-staffing` | `https://api.workday.com/staffing/v7` |
+| `workday-workerPhoto` | `https://api.workday.com/common/v1/workerRawPhotoData` |
+
 ## Business object: CompetencyExtended
 
 Stores extended attributes keyed on `compWorkdayID` (the Workday WID of the linked competency, marked `isReferenceId: true`).
@@ -122,12 +134,16 @@ This page has **two separate and independent mechanisms**:
 
 1. **Filter search (partially working)**: The filter dropdowns (competency, category, location, department, manager) and the "Search" button do build real WQL queries against `allWorkers` and populate a `dynamicResults` loop that renders `employeeMatchCard` components. This functionality exists.
 
+   The page uses a `dynamicSection` (`id: dynamicResults`, initially `data: "<% [] %>"`) as the search results container. The `btnSearch.onClick` handler calls `getWorkersByCompetency.invoke()` then assigns `dynamicResults.data = result.data` to populate it at runtime. There are also `debugOutput` and `debugWql` richText fields (inside `debugFieldSet`) that display the raw JSON response and generated WQL after each search — useful for debugging.
+
 2. **AI matching (not implemented)**: The `staffingPrompt` text area and `btnFindMatches` button have an empty `onClick` (`<% %>`). The "Strong Matches", "Almost Ready", and "Coming Soon" card sections are hardcoded sample data with `visibility: false`. Neither AI integration nor real WQL backing these sections exists yet.
 
 ## competencyBackup.pmd — alternative data binding pattern
 
 This page uses the `outboundData` / `valueOutBinding` pattern instead of building a JSON body manually. It wires fields directly via `valueOutBinding` declarations in the endpoint definition and sends them via `onSend`. This is an alternative approach to how `competencyCreate.pmd` and `competencyViewEdit.pmd` work (which manually assemble the POST body in `onClick` handlers).
 
-## employeeMatchCard parameters
+## Card components
 
-`employeeMatchCard.card` is a parameterized component. When instantiated in a loop, it expects: `employeeName`, `jobTitle`, `location`, `matchScore`, `matchColor`, and `competencies` (array, each item has `name` and `rating`).
+**`employeeMatchCard.card`** — parameterized component used in search results and hardcoded sample sections. Declared parameters: `employeeName`, `jobTitle`, `location`, `matchScore`, `matchColor`, `competencies` (array, each item has `name` and `rating`), and `workerPhoto` (Workday WID string; passed to the `workday-workerPhoto` endpoint as `/<workerPhoto>`). The card renders a `listCard` body iterating over `competencies`, with a profile image fetched per row via an inline `workerPhoto` endpoint using `baseUrlType: workday-workerPhoto`.
+
+**`competencyNavCard.card`** — static `pillCard` navigation card with no parameters. Used on the landing page to link to `competencyCreate`, `competencyViewEdit`, and `findEmployeesByCompetency` tasks.
