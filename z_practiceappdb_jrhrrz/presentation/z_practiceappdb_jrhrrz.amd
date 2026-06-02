@@ -56,6 +56,13 @@
       "page": {
         "id": "competencyBackup"
       }
+    },
+    {
+      "id": "aiCompetencyHelper",
+      "routingPattern": "/aiCompetencyHelper",
+      "page": {
+        "id": "aiCompetencyHelper"
+      }
     }
   ],
   "applicationId": "z_practiceappdb_jrhrrz",
@@ -75,8 +82,10 @@
     {
       "key": "app",
       "value": "https://api.workday.com/apps/<% site.applicationId %>/v1/"
+    },
+    {
+      "key": "workday-workerPhoto",
+      "value": "https://api.workday.com/common/v1/workerRawPhotoData"
     }
   ]
 }
-
-

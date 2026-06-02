@@ -1,0 +1,120 @@
+{
+  "id": "aiCompetencyHelper",
+  "securityDomains": [],
+  "endPoints": [],
+  "presentation": {
+    "pageType": "EDIT",
+    "title": {
+      "type": "title",
+      "label": "AI Competency Content Generator"
+    },
+    "body": {
+      "type": "section",
+      "children": [
+        {
+          "type": "section",
+          "children": [
+            {
+              "type": "richText",
+              "enabled": false,
+              "value": "<% '<p style=\"font-size: 14px;\">Enter a competency name to generate AI-assisted descriptions, training plans, and development content. Click the prompt icon on each field to generate content.</p>' %>"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "Competency Details",
+          "children": [
+            {
+              "type": "text",
+              "id": "aiCompetencyName",
+              "label": "Competency Name",
+              "placeholder": "e.g. Snowflake Data Engineering"
+            },
+            {
+              "type": "text",
+              "id": "aiCompetencyType",
+              "label": "Competency Type (optional)",
+              "placeholder": "e.g. Equipment / Job Specific / Location Specific"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "Description",
+          "children": [
+            {
+              "type": "richText",
+              "id": "aiGeneratedDescription",
+              "label": "Competency Description",
+              "aiPrompt": {
+                "buttons": [
+                  {
+                    "label": "Generate Description",
+                    "dependencyTags": ["aiCompetencyName"],
+                    "prompt": "<% `Write a concise competency description (under 100 words) for a workforce competency named {{aiCompetencyName.value}}. Focus on the core skills and observable behaviors demonstrated when this competency is mastered. Use clear, professional language appropriate for a competency framework.` %>"
+                  },
+                  {
+                    "label": "Generate with Type Context",
+                    "dependencyTags": ["aiCompetencyName", "aiCompetencyType"],
+                    "prompt": "<% `Write a concise competency description (under 100 words) for a {{aiCompetencyType.value}} workforce competency named {{aiCompetencyName.value}}. Focus on the core skills and observable behaviors demonstrated when this competency is mastered. Use clear, professional language appropriate for a competency framework.` %>"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "Training Plan",
+          "children": [
+            {
+              "type": "richText",
+              "id": "aiTrainingPlan",
+              "label": "Recommended Training",
+              "aiPrompt": {
+                "buttons": [
+                  {
+                    "label": "Generate Training Plan",
+                    "dependencyTags": ["aiCompetencyName"],
+                    "prompt": "<% `Create a training plan for the workforce competency named {{aiCompetencyName.value}}. Return the result in sections: Objective, Skills, Steps, Results. The suggestion should have a clear and detailed outcome to strive for. The output must be less than 100 words.` %>"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "label": "Employee Development Plan",
+          "children": [
+            {
+              "type": "richText",
+              "id": "aiDevPlan",
+              "label": "90/180/365-Day Development Plan",
+              "aiPrompt": {
+                "buttons": [
+                  {
+                    "label": "Generate Development Plan",
+                    "dependencyTags": ["aiCompetencyName"],
+                    "prompt": "<% `Create a 90/180/365-day employee development plan for the workforce competency: {{aiCompetencyName.value}}. For each milestone (90 days, 180 days, 365 days), provide 2-3 specific, measurable actions an employee should take to build this competency. Keep the total response under 200 words.` %>"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "type": "footer",
+      "children": [
+        {
+          "type": "richText",
+          "enabled": false,
+          "value": "<% '<span style=\"font-size: 10px;\"><i>Developed for Workday Extend Hackathon</i></span>' %>"
+        }
+      ]
+    }
+  }
+}
